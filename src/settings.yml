@@ -1,0 +1,24 @@
+---
+strategy: polling
+no_screen_padding: 'no'
+dark_mode: 'no'
+static_data: ''
+polling_verb: get
+polling_url: https://trmnl-rp.vercel.app/api/data/nsw-traffic-cams
+polling_headers: ''
+polling_body: ''
+custom_fields:
+- keyname: nsw_traffic
+  name: About This Plugin
+  field_type: author_bio
+  description: Displays a live snapshot from NSW Traffic Cameras. For a full list of camera names, use the 'Learn More' link.
+  github_url: https://github.com/robertpolmear/trmnl-nsw-traffic-cams
+  learn_more_url: https://trmnl-rp.vercel.app/public/nsw-camera-names.html
+- keyname: camera_name
+  name: Choose a camera
+  description: Open <a href="https://trmnl-rp.vercel.app/public/nsw-camera-names.html" class="underline" target="blank">this link</a>, copy the name of the camera you want to track and paste below.
+  field_type: string
+  default: Random
+  
+name: NSW Live Traffic Cams
+refresh_interval: 900

@@ -1,0 +1,21 @@
+{% assign selected_name = trmnl.plugin_settings.custom_fields_values.camera_name %}
+
+{% if selected_name == 'Random' %}
+    {% assign cam = data.cameras | sample %}
+{% else %}
+    {% assign cam = data.cameras | where: "name", selected_name | first %}
+{% endif %}
+
+<div class="view view--{{ size }}">
+    <div class="layout rounded">
+        {% assign file_name = cam.imageUrl | split: '/' | last %}
+        <img class="image image-dither" style="filter: grayscale(100%);" src="https://trmnl-rp.vercel.app/api/_next/static/image-proxy/{{ file_name }}">
+    </div>
+
+    <div class="title_bar">
+        <img class="image image-stroke" width="30"
+             src="https://trmnl-rp.vercel.app/images/nswgov.svg">
+        <span class="title">NSW Live Traffic Cam</span>
+        <span class="instance">{{ cam.name | default: 'Unknown camera' }}</span>
+    </div>
+</div>
